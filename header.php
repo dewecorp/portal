@@ -768,7 +768,7 @@ foreach ($navMenus as &$menu) {
         $showLogo = $brandMode !== 'text' && !empty($settings['logo_path']);
         $showText = $brandMode !== 'logo';
         ?>
-        <a href="index" class="flex shrink-0 items-center gap-3 no-underline group">
+        <a href="./" class="flex shrink-0 items-center gap-3 no-underline group">
             <?php if ($showLogo): ?>
                 <img src="<?php echo htmlspecialchars($settings['logo_path']); ?>" alt="<?php echo htmlspecialchars($settings['site_name'] ?? 'Portal'); ?>" class="h-10 w-auto transition group-hover:scale-105">
             <?php endif; ?>
@@ -780,7 +780,7 @@ foreach ($navMenus as &$menu) {
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"></path></svg>
         </button>
         <nav class="hidden flex-1 items-center gap-1 lg:flex" id="mainNav">
-            <a href="index" class="shrink-0 rounded-full px-4 py-2 text-sm font-bold capitalize tracking-wide text-white bg-gradient-to-r from-purple-600 to-blue-600 transition hover:shadow-lg hover:shadow-purple-200">
+            <a href="./" class="shrink-0 rounded-full px-4 py-2 text-sm font-bold capitalize tracking-wide text-white bg-gradient-to-r from-purple-600 to-blue-600 transition hover:shadow-lg hover:shadow-purple-200">
                 Beranda
             </a>
             <?php foreach ($navMenus as $navMenu): ?>

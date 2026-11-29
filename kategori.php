@@ -71,7 +71,7 @@ include __DIR__ . '/header.php';
     <!-- Category Header -->
     <div class="mb-8" data-animate="fade-up">
         <nav class="ml-4 mb-3 text-xs font-semibold text-slate-400">
-            <a href="index" class="hover:text-purple-600">Beranda</a>
+            <a href="./" class="hover:text-purple-600">Beranda</a>
             <span class="mx-1">/</span>
             <span class="text-slate-600"><?php echo htmlspecialchars($kategori['nama']); ?></span>
         </nav>

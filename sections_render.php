@@ -1325,7 +1325,7 @@ function render_footer_widget(mysqli $conn, array $settings, array $navKategoris
                 echo '<a href="' . htmlspecialchars($t['url']) . '" class="block text-sm text-slate-300 hover:text-purple-400 transition">' . htmlspecialchars($t['label']) . '</a>';
             }
         } else {
-            echo '<a href="index" class="block text-sm text-slate-300 hover:text-purple-400 transition">Beranda</a>';
+            echo '<a href="./" class="block text-sm text-slate-300 hover:text-purple-400 transition">Beranda</a>';
             foreach ($navKategoris as $ft) {
                 echo '<a href="kategori?kategori=' . (int)$ft['id'] . '" class="block text-sm text-slate-300 hover:text-purple-400 transition">' . htmlspecialchars($ft['nama']) . '</a>';
             }
@@ -1433,7 +1433,7 @@ function render_footer_legacy(array $settings, array $navKategoris): void
         <div>
             <h4 class="text-sm font-black uppercase tracking-wider text-white mb-4">Tautan Cepat</h4>
             <div class="space-y-2">
-                <a href="index" class="block text-sm text-slate-300 hover:text-purple-400 transition">Beranda</a>
+                <a href="./" class="block text-sm text-slate-300 hover:text-purple-400 transition">Beranda</a>
                 <?php foreach ($navKategoris as $ft): ?>
                     <a href="kategori?kategori=<?php echo (int)$ft['id']; ?>" class="block text-sm text-slate-300 hover:text-purple-400 transition"><?php echo htmlspecialchars($ft['nama']); ?></a>
                 <?php endforeach; ?>

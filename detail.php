@@ -189,7 +189,7 @@ $waktuBaca = $berita ? hitung_waktu_baca((string)($berita['isi'] ?? '')) : 0;
             <!-- Article Header -->
             <div class="mb-6">
                 <nav class="mb-3 text-xs font-semibold text-slate-400">
-                    <a href="index" class="hover:text-purple-600">Beranda</a>
+                    <a href="./" class="hover:text-purple-600">Beranda</a>
                     <span class="mx-1">/</span>
                     <a href="kategori?kategori=<?php echo (int)($berita['kategori_id'] ?? 0); ?>" class="hover:text-purple-600"><?php echo htmlspecialchars($berita['kategori_nama'] ?? 'Berita'); ?></a>
                     <span class="mx-1">/</span>

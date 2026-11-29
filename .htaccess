@@ -1,13 +1,13 @@
 RewriteEngine On
 RewriteBase /
 
-# Canonical homepage: /index.php -> /
-RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.php[?\s] [NC]
+# Canonical homepage: /index.php or /index -> /
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index(?:\.php)?[/\s?] [NC]
 RewriteCond %{REQUEST_METHOD} !POST
-RewriteRule ^index\.php$ ./ [R=302,L,NE]
-RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.php[?\s] [NC]
+RewriteRule ^index(?:\.php)?$ ./ [R=301,L,NE]
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index(?:\.php)?[/\s?] [NC]
 RewriteCond %{REQUEST_METHOD} !POST
-RewriteRule ^(.+)/index\.php$ $1/ [R=302,L,NE]
+RewriteRule ^(.+)/index(?:\.php)?$ $1/ [R=301,L,NE]
 
 # Hide .php in browser URLs for normal page visits.
 # POST requests are not redirected, so form submissions keep their payload.
