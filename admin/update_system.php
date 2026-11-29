@@ -107,12 +107,12 @@ try {
                 $zip->close();
                 @unlink($tempZip);
                 $codeUpdated = true;
-                $updateLogs[] = "Tarik kode GitHub berhasil: $count file diperbarui.";
+                $updateLogs[] = "Pembaruan berkas berhasil: $count file diperbarui.";
             } else {
-                $updateLogs[] = "Gagal mengekstrak arsip zip pembaruan dari GitHub.";
+                $updateLogs[] = "Gagal mengekstrak arsip paket pembaruan sistem.";
             }
         } else {
-            $updateLogs[] = "Gagal mengunduh berkas pembaruan dari GitHub ($zipUrl).";
+            $updateLogs[] = "Gagal mengunduh berkas paket pembaruan server.";
         }
     }
 
@@ -178,8 +178,8 @@ try {
         'status' => 'success',
         'code_updated' => $codeUpdated,
         'message' => $codeUpdated
-            ? 'Kode portal berhasil ditarik dari GitHub & database berhasil disinkronkan!'
-            : 'Sinkronisasi database berhasil. (' . implode('; ', $updateLogs) . ')'
+            ? 'Sistem dan basis data portal berhasil diperbarui ke versi terbaru!'
+            : 'Sinkronisasi basis data berhasil. (' . implode('; ', $updateLogs) . ')'
     ]);
 } catch (Throwable $e) {
     echo json_encode([
