@@ -279,6 +279,80 @@
         // Update every second
         setInterval(updateDateTime, 1000);
     })();
+
+    // Handler Update Sistem
+    (function() {
+        var btn = document.getElementById('btnUpdateSistem');
+        if (!btn) return;
+
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            // Tutup dropdown user jika terbuka
+            var userMenu = document.getElementById('adminUserMenu');
+            if (userMenu) userMenu.classList.remove('is-open');
+
+            Swal.fire({
+                title: 'Perbarui Sistem?',
+                text: 'Sistem akan memeriksa dan menyinkronkan seluruh tabel, skema database, dan dependensi portal.',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#0f9f94',
+                cancelButtonColor: '#94a3b8',
+                confirmButtonText: 'Ya, Perbarui Sekarang',
+                cancelButtonText: 'Batal',
+                reverseButtons: true
+            }).then(function(result) {
+                if (result.isConfirmed) {
+                    Swal.fire({
+                        title: 'Memproses Pembaruan...',
+                        text: 'Mohon tunggu beberapa saat...',
+                        allowOutsideClick: false,
+                        allowEscapeKey: false,
+                        didOpen: function() {
+                            Swal.showLoading();
+                        }
+                    });
+
+                    fetch('update_system.php', {
+                        method: 'POST',
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'Content-Type': 'application/json'
+                        }
+                    })
+                    .then(function(res) {
+                        return res.json();
+                    })
+                    .then(function(data) {
+                        if (data && data.status === 'success') {
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Pembaruan Berhasil!',
+                                text: data.message || 'Sistem berhasil diperbarui ke versi terbaru.',
+                                confirmButtonColor: '#0f9f94'
+                            });
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Pembaruan Gagal',
+                                text: (data && data.message) ? data.message : 'Terjadi kesalahan saat memproses pembaruan sistem.',
+                                confirmButtonColor: '#0f9f94'
+                            });
+                        }
+                    })
+                    .catch(function(err) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Koneksi Gagal',
+                            text: 'Gagal menghubungi server: ' + err.message,
+                            confirmButtonColor: '#0f9f94'
+                        });
+                    });
+                }
+            });
+        });
+    })();
 </script>
 </body>
 </html>

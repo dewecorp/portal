@@ -1113,7 +1113,7 @@ function formatHariTanggalIndonesia($tanggal) {
                     </svg>
                 </button>
                 <div class="admin-user-dropdown" role="menu">
-                    <a href="settings" role="menuitem">
+                    <a href="javascript:void(0)" id="btnUpdateSistem" role="menuitem">
                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-3-6.7M21 4v5h-5"></path>
                         </svg>
