@@ -1,4 +1,5 @@
 RewriteEngine On
+RewriteBase /
 
 # Canonical homepage: /index.php -> /
 RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.php[?\s] [NC]
@@ -25,4 +26,6 @@ RewriteCond %{REQUEST_FILENAME}.php -f
 RewriteRule ^(.+?)/?$ $1.php [L,QSA]
 
 # Pretty news URLs: /judul-berita -> detail.php?slug=judul-berita
-RewriteRule ^([A-Za-z0-9-]+)/?$ detail.php?slug=$1 [L,QSA]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([a-zA-Z0-9_\-]+)/?$ detail.php?slug=$1 [L,QSA]

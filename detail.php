@@ -122,7 +122,7 @@ $formMulai = time();
 
 // Set dynamic page title
 if ($berita) {
-    $pageTitle = ($berita['kategori_nama'] ?? 'Berita') . ' - ' . ($settings['site_name'] ?? 'Portal Berita');
+    $pageTitle = ($berita['judul'] ?? 'Berita') . ' - ' . ($settings['site_name'] ?? 'Portal Berita');
 } else {
     $pageTitle = 'Berita Tidak Ditemukan - ' . ($settings['site_name'] ?? 'Portal Berita');
 }

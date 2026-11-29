@@ -125,20 +125,34 @@ foreach ($navMenus as &$menu) {
     <?php
     $metaDesc = $settings['site_tagline'] ?? 'Berita terkini dan terpercaya';
     $metaImg = '';
+    $metaTitle = $pageTitle ?? ($settings['site_name'] ?? 'Portal Berita');
     if (isset($berita) && is_array($berita)) {
-        if (!empty($berita['ringkasan'])) $metaDesc = mb_substr(strip_tags((string)$berita['ringkasan']), 0, 160);
+        if (!empty($berita['judul'])) {
+            $metaTitle = $berita['judul'] . ' - ' . ($settings['site_name'] ?? 'Portal Berita');
+        }
+        if (!empty($berita['ringkasan'])) {
+            $metaDesc = mb_substr(strip_tags((string)$berita['ringkasan']), 0, 160);
+        } elseif (!empty($berita['isi'])) {
+            $metaDesc = mb_substr(strip_tags((string)$berita['isi']), 0, 160);
+        }
         $metaImg = berita_image_url($berita['gambar'] ?? '');
     }
     $metaUrl = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? '') . ($_SERVER['REQUEST_URI'] ?? '/');
+    if ($metaImg !== '' && !preg_match('~^https?://~i', $metaImg)) {
+        $metaImg = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? '') . '/' . ltrim($metaImg, '/');
+    }
     ?>
     <meta name="description" content="<?php echo htmlspecialchars($metaDesc); ?>">
     <link rel="canonical" href="<?php echo htmlspecialchars($metaUrl); ?>">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="<?php echo htmlspecialchars($pageTitle ?? ($settings['site_name'] ?? 'Portal Berita')); ?>">
+    <meta property="og:title" content="<?php echo htmlspecialchars($metaTitle); ?>">
     <meta property="og:description" content="<?php echo htmlspecialchars($metaDesc); ?>">
     <meta property="og:url" content="<?php echo htmlspecialchars($metaUrl); ?>">
     <?php if ($metaImg !== ''): ?><meta property="og:image" content="<?php echo htmlspecialchars($metaImg); ?>"><?php endif; ?>
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?php echo htmlspecialchars($metaTitle); ?>">
+    <meta name="twitter:description" content="<?php echo htmlspecialchars($metaDesc); ?>">
+    <?php if ($metaImg !== ''): ?><meta name="twitter:image" content="<?php echo htmlspecialchars($metaImg); ?>"><?php endif; ?>
     <link rel="alternate" type="application/rss+xml" title="RSS <?php echo htmlspecialchars($settings['site_name'] ?? 'Portal Berita'); ?>" href="feed">
     <?php if (!empty($settings['favicon_path'])): ?>
     <link rel="icon" href="/<?php echo ltrim(htmlspecialchars($settings['favicon_path']), '/'); ?>?v=<?php echo @filemtime(__DIR__ . '/' . ltrim($settings['favicon_path'], '/')) ?: '1'; ?>">
