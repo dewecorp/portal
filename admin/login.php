@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Login Admin - Portal Berita</title>
     <?php if (!empty($settings['favicon_path'])): ?>
-    <link rel="icon" href="<?php echo htmlspecialchars($settings['favicon_path']); ?>">
+    <link rel="icon" href="/<?php echo ltrim(htmlspecialchars($settings['favicon_path']), '/'); ?>?v=<?php echo @filemtime(dirname(__DIR__) . '/' . ltrim($settings['favicon_path'], '/')) ?: '1'; ?>">
     <?php endif; ?>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdn.tailwindcss.com"></script>
