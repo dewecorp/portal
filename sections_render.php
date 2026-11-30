@@ -671,14 +671,14 @@ function render_home_section(mysqli $conn, array $sec): void
         echo '<section class="mb-12"' . $animAttr . '>';
         if ($judul !== '') echo section_header_html($judul);
         echo '<div class="' . ($hasList ? 'grid gap-4 lg:grid-cols-3' : '') . '">';
-        $playerCls = $hasList ? ($posisi === 'kiri' ? 'lg:col-span-2 lg:order-2' : 'lg:col-span-2') : '';
+        $playerCls = $hasList ? ($posisi === 'kiri' ? 'min-w-0 lg:col-span-2 lg:order-2' : 'min-w-0 lg:col-span-2') : 'min-w-0';
         $yt = section_youtube_id($url);
-        echo '<div class="' . $playerCls . '"><div class="overflow-hidden rounded-2xl shadow-sm bg-black aspect-video" data-video-player>';
-        if ($yt !== '') echo '<iframe src="https://www.youtube.com/embed/' . $yt . '" class="w-full h-full" style="min-height:360px;" allowfullscreen loading="lazy" title="Video"></iframe>';
+        echo '<div class="' . $playerCls . '"><div class="aspect-video w-full overflow-hidden rounded-2xl shadow-sm bg-black" data-video-player>';
+        if ($yt !== '') echo '<iframe src="https://www.youtube.com/embed/' . $yt . '" class="w-full h-full" allowfullscreen loading="lazy" title="Video"></iframe>';
         else echo '<video src="' . htmlspecialchars($url) . '" controls class="w-full h-full"></video>';
         echo '</div></div>';
         if ($hasList) {
-            $sideCls = $posisi === 'kiri' ? 'lg:order-1' : '';
+            $sideCls = $posisi === 'kiri' ? 'min-w-0 lg:order-1' : 'min-w-0';
             echo '<div class="' . $sideCls . '"><div class="flex flex-col gap-3 max-h-[420px] overflow-y-auto pr-1" data-video-list>';
             foreach ($items as $k => $it) {
                 $iu = htmlspecialchars($it['url']);
@@ -688,15 +688,15 @@ function render_home_section(mysqli $conn, array $sec): void
                     ? '<span class="block h-14 w-20 shrink-0 overflow-hidden rounded-lg bg-black"><img loading="lazy" src="https://i.ytimg.com/vi/' . $iyt . '/hqdefault.jpg" alt="" class="h-full w-full object-cover"></span>'
                     : '<span class="flex h-14 w-20 shrink-0 items-center justify-center rounded-lg bg-slate-900 text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9l5 3-5 3z"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg></span>';
                 $active = $it['url'] === $url ? ' border-purple-500 bg-purple-50' : ' border-slate-200 bg-white';
-                echo '<button type="button" data-video-url="' . $iu . '" class="group flex items-center gap-3 rounded-xl border p-2 text-left shadow-sm transition hover:border-purple-400' . $active . '">'
+                echo '<button type="button" data-video-url="' . $iu . '" class="group flex w-full items-center gap-3 rounded-xl border p-2 text-left shadow-sm transition hover:border-purple-400' . $active . '">'
                     . $thumb
-                    . '<span class="min-w-0"><span class="block truncate text-xs font-bold text-slate-900">' . $jt . '</span>'
+                    . '<span class="min-w-0 flex-1"><span class="block truncate text-xs font-bold text-slate-900">' . $jt . '</span>'
                     . '<span class="mt-0.5 block truncate text-[11px] text-slate-500">' . $iu . '</span></span></button>';
             }
             echo '</div></div>';
         }
         echo '</div></section>';
-        echo '<script>(function(){var s=document.currentScript&&document.currentScript.previousElementSibling;if(!s)return;var p=s.querySelector("[data-video-player]");var l=s.querySelector("[data-video-list]");if(!p||!l)return;l.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("[data-video-url]"):null;if(!b)return;var u=b.getAttribute("data-video-url");if(!u)return;var m=u.match(/(?:youtube\\.com\\/(?:watch\\?v=|embed\\/|shorts\\/)|youtu\\.be\\/)([A-Za-z0-9_-]{6,})/);if(m&&m[1]){p.innerHTML="<iframe src=\\"https://www.youtube.com/embed/"+m[1]+"?autoplay=1\\" class=\\"w-full h-full\\" style=\\"min-height:360px;\\" allowfullscreen loading=\\"lazy\\" title=\\"Video\\"></iframe>";}else{p.innerHTML="<video src=\\""+u.replace(/"/g,"")+ "\\" controls autoplay class=\\"w-full h-full\\"></video>";}l.querySelectorAll("[data-video-url]").forEach(function(x){x.classList.remove("border-purple-500","bg-purple-50");x.classList.add("border-slate-200","bg-white");});b.classList.add("border-purple-500","bg-purple-50");b.classList.remove("border-slate-200","bg-white");});})();</script>';
+        echo '<script>(function(){var s=document.currentScript&&document.currentScript.previousElementSibling;if(!s)return;var p=s.querySelector("[data-video-player]");var l=s.querySelector("[data-video-list]");if(!p||!l)return;l.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("[data-video-url]"):null;if(!b)return;var u=b.getAttribute("data-video-url");if(!u)return;var m=u.match(/(?:youtube\\.com\\/(?:watch\\?v=|embed\\/|shorts\\/)|youtu\\.be\\/)([A-Za-z0-9_-]{6,})/);if(m&&m[1]){p.innerHTML="<iframe src=\\"https://www.youtube.com/embed/"+m[1]+"?autoplay=1\\" class=\\"w-full h-full\\" allowfullscreen loading=\\"lazy\\" title=\\"Video\\"></iframe>";}else{p.innerHTML="<video src=\\""+u.replace(/"/g,"")+ "\\" controls autoplay class=\\"w-full h-full\\"></video>";}l.querySelectorAll("[data-video-url]").forEach(function(x){x.classList.remove("border-purple-500","bg-purple-50");x.classList.add("border-slate-200","bg-white");});b.classList.add("border-purple-500","bg-purple-50");b.classList.remove("border-slate-200","bg-white");});})();</script>';
         return;
     }
 
@@ -1173,9 +1173,9 @@ function render_sidebar_widget(mysqli $conn, array $settings, array $sec): void
                         ? '<span class="block h-12 w-16 shrink-0 overflow-hidden rounded-lg bg-black"><img loading="lazy" src="https://i.ytimg.com/vi/' . $iyt . '/hqdefault.jpg" alt="" class="h-full w-full object-cover"></span>'
                         : '<span class="flex h-12 w-16 shrink-0 items-center justify-center rounded-lg bg-slate-900 text-white"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9l5 3-5 3z"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg></span>';
                     $active = $it['url'] === $url ? ' border-purple-500 bg-purple-50' : ' border-slate-200 bg-white';
-                    echo '<button type="button" data-video-url="' . $iu . '" class="group flex items-center gap-2 rounded-xl border p-2 text-left shadow-sm transition hover:border-purple-400' . $active . '">'
+                    echo '<button type="button" data-video-url="' . $iu . '" class="group flex w-full items-center gap-2 rounded-xl border p-2 text-left shadow-sm transition hover:border-purple-400' . $active . '">'
                         . $thumb
-                        . '<span class="min-w-0"><span class="block truncate text-xs font-bold text-slate-900">' . $jt . '</span>'
+                        . '<span class="min-w-0 flex-1"><span class="block truncate text-xs font-bold text-slate-900">' . $jt . '</span>'
                         . '<span class="mt-0.5 block truncate text-[11px] text-slate-500">' . $iu . '</span></span></button>';
                 }
                 echo '</div>';
